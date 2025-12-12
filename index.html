@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>AI Interview Coach – Practice Job Interviews with LLMs</title>
+
+  <!--  SEO & responsiveness -->
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Single-page AI interview coach to practice job interviews and career development using large language models." />
+  <meta name="author" content="Your Name" />
+
+  <!-- Open Graph (social sharing) -->
+  <meta property="og:title" content="AI Interview Coach" />
+  <meta property="og:description" content="Practice job interviews and career conversations with an AI assistant." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://example.com" />
+  <meta property="og:image" content="https://example.com/preview.png" />
+
+  <!-- Favicon & CSS -->
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Main site header: logo + navigation -->
+  <header class="site-header" id="top">
+    <div class="site-header__inner">
+      <a href="#top" class="site-header__logo">
+        <img
+          src="media/Logo-GetView.png"
+          alt="GetView AI Interview Coach logo"
+          class="site-header__logo-image"
+        />
+      </a>
+
+      <nav class="site-header__nav" aria-label="Primary">
+        <ul class="site-header__nav-list">
+          <li class="site-header__nav-item">
+            <a href="#trust-ai" class="site-header__nav-link">Why GetView?</a>
+          </li>
+          <li class="site-header__nav-item">
+            <!-- NOTE: there is no #career-section on this page right now -->
+            <a href="#career-section" class="site-header__nav-link">Choose Career</a>
+          </li>
+          <li class="site-header__nav-item">
+            <a href="#practice-section" class="site-header__nav-link">with AI trainer</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <!-- Hero as header for the page content -->
+    <header class="hero">
+      <div class="hero__inner">
+        <h1 class="hero__title">AI Interview Coach</h1>
+        <h2 class="hero__subtitle">
+          Practice job interviews with an AI assistant built for your career goals.
+        </h2>
+        <p class="hero__description">
+          Turn large language models into your personal interview partner. Prepare smarter for
+          technical, behavioral, and career-growth conversations.
+        </p>
+        <button type="button" class="hero__cta">Explore the app</button>
+      </div>
+    </header>
+
+    <!-- Section 1: Why AI is trustworthy for career & interview prep -->
+    <section class="trust-ai" id="trust-ai" aria-labelledby="trust-ai-heading">
+      <h2 id="trust-ai-heading">Why use AI for interview and career preparation?</h2>
+
+      <div class="trust-ai__grid">
+        <article class="trust-ai__reason trust-ai__reason--primary">
+          <h3>Personalized, always-on interview partner</h3>
+          <p>
+            AI can adapt to your experience level, role, and target industry, giving you tailored
+            interview questions and feedback whenever you need it.
+          </p>
+        </article>
+
+        <article class="trust-ai__reason trust-ai__reason--secondary">
+          <h3>Consistent feedback and structured practice</h3>
+          <p>
+            Unlike ad-hoc practice with friends, an AI assistant can follow structured frameworks,
+            track your focus areas, and provide repeatable practice sessions.
+          </p>
+        </article>
+
+        <article class="trust-ai__reason trust-ai__reason--side">
+          <h3>Safe space to make mistakes and improve</h3>
+          <p>
+            You can experiment with answers, refine your storytelling, and ask “stupid” questions
+            privately, building confidence before real interviews.
+          </p>
+        </article>
+      </div>
+    </section>
+    
+    <!-- Section 2: FAQ-->
+
+    <section class="faq" id="faq">
+      <h2 class="faq__title">FAQ</h2>
+      <p class="faq__subtitle">Quick answers to common questions.</p>
+
+      <div class="faq__list">
+        <details class="faq__item">
+          <summary class="faq__question">Which AI models can I use?</summary>
+          <div class="faq__answer">
+            <p>
+              You can choose between OpenAI (GPT-4.1 mini, GPT-4o) and Gemini (2.5 Flash).
+              Model choice affects tone, speed, and cost. If Gemini doesn’t respond, check that
+              <code>GEMINI_API_KEY</code> is set and the server has the <code>google-genai</code> package installed.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq__item">
+          <summary class="faq__question">What should I write in “Practice goal” to get the best results?</summary>
+          <div class="faq__answer">
+            <p>
+              Write a clear role + level + focus areas. Example:
+              <em>“Mid-level backend engineer interview: Python, APIs, PostgreSQL, AWS, system design, and behavioral leadership.”</em>
+              Add constraints like industry (fintech), company size, or time until interview.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq__item">
+          <summary class="faq__question">How is my data handled? Is it safe?</summary>
+          <div class="faq__answer">
+            <p>
+              Your text is sent to the selected LLM provider to generate the practice plan. Don’t paste
+              secrets (API keys, passwords, private client data). The app also blocks obvious prompt-injection
+              attempts and unsafe requests, but you should still treat it as a public tool.
+            </p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- Section 3: Embed the Streamlit LLM practice app -->
+    <section class="practice" id="practice-section" aria-labelledby="practice-heading">
+      <header class="practice__header">
+        <h2 id="practice-heading">Practice directly with your AI interviewer</h2>
+        <p>
+          Set your interview goal and start a guided conversation in the live app.
+          The AI interviewer will ask questions, follow up, and give you feedback in real time.
+        </p>
+      </header>
+
+      <div class="practice__embed">
+        <iframe
+          class="practice__frame"
+          src="http://localhost:8501"
+          title="AI practice app"
+          loading="lazy"
+        ></iframe>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <small>
+      &copy; 2025 AI Interview Coach. Built for LLM application development practice.
+    </small>
+  </footer>
+</body>
+</html>

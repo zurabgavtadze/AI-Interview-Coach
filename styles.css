@@ -1,0 +1,562 @@
+/* ===== Design tokens: sizing + colors ===== */
+
+:root {
+  color-scheme: light;
+
+  --logo-height: clamp(3rem, 5vw, 4.5rem);
+
+  /* Layout tokens */
+  --page-max-width: 72rem; /* ~1150px */
+  --page-padding-inline: clamp(1rem, 4vw, 3rem);
+  --page-padding-block: clamp(1.25rem, 3vw, 2.5rem);
+  --section-gap: clamp(1.75rem, 4vw, 3.5rem);
+  --stack-gap: clamp(1rem, 2.5vw, 2rem);
+
+  /* Color tokens – sRGB fallback */
+  --color-bg: #F5F5F7;
+  --color-surface: #FFFFFF;
+  --color-text: #111827;
+  --color-muted: #4B5563;
+
+  --color-brand: #1F6AD1;        /* main blue */
+  --color-brand-soft: #E5F0FF;   /* soft background */
+  --color-brand-border: #B7D1FF; /* outline / subtle border */
+
+  /* Primary card tint (fallback) */
+  --color-brand-primary-card: #E0EDFF;
+
+  /* Orange accent + softer card tint (fallback) */
+  --color-brand-orange: #F97316;
+  --color-brand-orange-card: #FFE5D0;
+
+  /* NEW: green accent + softer card tint (fallback) */
+  --color-brand-green: #16A34A;
+  --color-brand-green-card: #DCFCE7;
+}
+
+/* Modern color overrides using OKLCH (supported browsers only) */
+@supports (color: oklch(0.5 0 0)) {
+  :root {
+    /* Derived from your hex colors (approximate OKLCH) */
+    --color-bg: oklch(0.9707 0.0028 285.2);          /* #F5F5F7 */
+    --color-surface: oklch(1 0 0);                   /* white */
+    --color-text: oklch(0.2101 0.0318 264.7);        /* #111827 */
+    --color-muted: oklch(0.45 0.02 260);             /* soft neutral */
+
+    --color-brand: oklch(0.5387 0.1748 258);         /* #1F6AD1 */
+    --color-brand-soft: oklch(0.9513 0.0235 256.1);  /* #E5F0FF */
+    --color-brand-border: oklch(0.8571 0.0704 261.8);/* #B7D1FF */
+
+    /* 50% brighter brand using color-mix in OKLCH */
+    --color-brand-primary-card: color-mix(in oklch, var(--color-brand) 50%, white 50%);
+
+    /* Orange in OKLCH + mixed card tint */
+    --color-brand-orange: oklch(0.72 0.16 60);
+    --color-brand-orange-card: color-mix(in oklch, var(--color-brand-orange) 55%, white 45%);
+
+    /* NEW: green in OKLCH + mixed card tint */
+    --color-brand-green: oklch(0.75 0.11 145);
+    --color-brand-green-card: color-mix(in oklch, var(--color-brand-green) 55%, white 45%);
+  }
+}
+
+/* ===== Reset / base ===== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+/* ===== Global typography sizing ===== */
+
+html {
+  font-size: 100%; /* 1rem = 16px baseline */
+}
+
+/* Body text */
+body {
+  font-size: 1rem;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+/* Paragraphs: fixed 1rem */
+p {
+  font-size: 1rem;
+}
+
+/* Headings: fluid with clamp(); max values are your targets */
+
+/* h1: 2.25rem on small screens → up to 3rem */
+h1 {
+  font-size: clamp(2.25rem, 5vw, 3rem);
+}
+
+/* h2: 1.75rem → 2.25rem */
+h2 {
+  font-size: clamp(1.75rem, 3.5vw, 2.25rem);
+}
+
+/* h3 + h4: 1.5rem → 2rem */
+h3,
+h4 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+/* h5: 1.25rem → 1.75rem */
+h5 {
+  font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+}
+
+/* h6: 1.125rem → 1.5rem */
+h6 {
+  font-size: clamp(1.125rem, 2vw, 1.5rem);
+}
+
+main {
+  display: block;
+}
+
+/* Make images resize with their container */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ===== Shared content container sizing ===== */
+
+.hero__inner,
+.trust-ai,
+.layout-split,
+.practice,
+.site-footer {
+  max-width: var(--page-max-width);
+  margin-inline: auto;
+  padding-inline: var(--page-padding-inline);
+  padding-block: var(--page-padding-block);
+}
+
+/* Vertical spacing between main sections */
+.trust-ai,
+.layout-split,
+.practice {
+  margin-block: var(--section-gap);
+}
+
+/* ===== Header / nav ===== */
+
+.site-header {
+  padding: 0;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-brand-border);
+}
+
+.site-header__inner {
+  max-width: var(--page-max-width);
+  margin-inline: auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.site-header__logo {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Logo image sizing */
+.site-header__logo-image {
+  display: block;
+  height: var(--logo-height);
+  width: auto;
+}
+
+/* Nav list: horizontal, no bullets */
+.site-header__nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Nav links: size + weight */
+.site-header__nav-link {
+  font-size: clamp(1rem, 1.2vw, 1.25rem);
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--color-text);
+}
+
+/* ===== Hero ===== */
+
+.hero {
+  background: var(--color-brand-soft);
+}
+
+.hero__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--stack-gap);
+}
+
+/* Simple CTA button using brand colors */
+.hero__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-brand-border);
+  background: var(--color-brand);
+  color: var(--color-surface);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Slightly stronger hover using color-mix on OKLCH-aware browsers */
+@supports (color: oklch(0.5 0 0)) {
+  .hero__cta:hover {
+    background: color-mix(in oklch, var(--color-brand) 90%, black 10%);
+  }
+}
+
+/* Fallback hover for older browsers */
+@supports not (color: oklch(0.5 0 0)) {
+  .hero__cta:hover {
+    filter: brightness(0.95);
+  }
+}
+
+/* ===== Split layout (text + image) ===== */
+
+.layout-split {
+  display: flex;
+  flex-direction: column;
+  gap: var(--stack-gap);
+}
+
+/* ===== Practice (form + conversation) ===== */
+
+.practice__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--stack-gap);
+}
+
+.practice__conversation {
+  margin-top: var(--stack-gap);
+}
+
+/* ===== Desktop breakpoint: switch to 2-column layout ===== */
+
+@media (min-width: 900px) {
+  .layout-split {
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  .layout-split__content,
+  .layout-split__media {
+    flex: 1 1 0;
+  }
+}
+
+/* ===== "Why AI" section – bento layout with named grid areas ===== */
+
+/* Section heading debug */
+#trust-ai-heading {
+  margin: 1rem;
+}
+
+/* Section layout: heading + grid */
+.trust-ai {
+  display: flex;
+  flex-direction: column;
+  gap: var(--stack-gap);
+}
+
+/* Mobile / tablet: simple stacked cards */
+.trust-ai__grid {
+  display: flex;
+  flex-direction: column;
+  height: 76vh;
+  gap: 1rem; /* 1rem gap between cards on small screens */
+}
+
+/* Cards */
+.trust-ai__reason {
+  margin: 0;
+  padding: 1rem;
+  border-radius: 0.75rem;
+
+  /* Smooth hover animation */
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    border-color 180ms ease,
+    background-color 180ms ease;
+}
+
+/* Smooth hover / focus state for all three cards */
+.trust-ai__reason:hover,
+.trust-ai__reason:focus-within {
+  transform: translateY(-4px) scale(1.01);
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.18); /* soft, modern elevation */
+  border-color: var(--color-brand);               /* use main blue as accent */
+}
+
+/* Slightly nicer border color on modern browsers */
+@supports (color: oklch(0.5 0 0)) {
+  .trust-ai__reason:hover,
+  .trust-ai__reason:focus-within {
+    border-color: color-mix(in oklch, var(--color-brand) 70%, white 30%);
+  }
+}
+
+
+/* Primary card uses brand-tinted background */
+.trust-ai__reason--primary {
+  background: var(--color-brand-primary-card);
+  padding-right: 0;   /* no padding where the image lives */
+}
+
+/* Secondary card uses orange-tinted background */
+.trust-ai__reason--secondary {
+  background: var(--color-brand-orange-card);
+}
+
+/* Side card uses green-tinted background */
+.trust-ai__reason--side {
+  background: var(--color-brand-green-card);
+}
+
+/* Heading + text spacing inside cards */
+.trust-ai__reason h3 {
+  margin: 0 0 0.25rem;  /* space below the h3 */
+}
+
+.trust-ai__reason p {
+  margin: 0;            /* keep spacing controlled by h3 margin only */
+}
+
+/* Desktop bento layout using named grid areas */
+/* Desktop bento layout using named grid areas */
+@media (min-width: 900px) {
+  .trust-ai__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1.2fr);
+    grid-template-areas:
+      "primary   side"
+      "secondary side";
+    gap: 1rem; /* 1rem gap between all cards/edges */
+  }
+
+  /* PRIMARY CARD (top-left) */
+  .trust-ai__reason--primary {
+    grid-area: primary;
+    position: relative;  /* needed for the pseudo-element */
+    overflow: hidden;    /* keep image inside rounded corners */
+    background: var(--color-brand-primary-card);
+    padding-right: 0;    /* no padding where the image lives */
+  }
+
+  /* SECONDARY CARD (bottom-left) */
+  .trust-ai__reason--secondary {
+    grid-area: secondary;
+    position: relative;
+    overflow: hidden;
+
+    /* push text to the right side of the card */
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;   /* children (h3, p) sit on the right edge */
+    justify-content: center; /* vertically centered */
+    padding-left: 0;
+    background: var(--color-brand-orange-card);
+  }
+
+  /* SIDE CARD (right column) */
+  .trust-ai__reason--side {
+    grid-area: side;
+    position: relative;
+    overflow: hidden;
+    background: var(--color-brand-green-card);
+  }
+
+  /* Image in the right-bottom area of the PRIMARY card */
+  .trust-ai__reason--primary::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;          /* fill full height of the card */
+    width: 99%;
+    background-image: url("media/banner-1.png");
+    background-repeat: no-repeat;
+    background-position: right -3rem bottom -3rem;
+    background-size: auto 98%;  /* fit height, keep aspect */
+    pointer-events: none;
+    opacity: 0.9;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Image in the left-bottom area of the SECONDARY card */
+  .trust-ai__reason--secondary::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    top: 0;                /* fill full height of the card */
+    width: 55%;
+    background-image: url("media/banner-3.png");
+    background-repeat: no-repeat;
+    background-position: left -0.5rem bottom -1.5rem;
+    background-size: contain;
+    pointer-events: none;
+    opacity: 0.9;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* NEW: Image at the bottom of the SIDE card (banner-2) */
+  .trust-ai__reason--side::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 80%;                      /* 80% of card height */
+    background-image: url("media/banner-2.png");
+    background-repeat: no-repeat;
+    background-position: center bottom; /* stuck to the bottom */
+    background-size: auto 70%;          /* image height ≈ 80% of card */
+    pointer-events: none;
+    opacity: 0.9;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Limit content width so it stays on the “text side” of each card */
+  .trust-ai__reason--primary > *,
+  .trust-ai__reason--secondary > * {
+    max-width: 45%;
+    position: relative;
+    z-index: 1;            /* keep text above the images */
+  }
+
+  /* Make sure side-card text stays above its image too */
+  .trust-ai__reason--side > * {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+
+
+
+
+/* Practice section layout (you already have a base .practice) */
+
+/* Container around the iframe */
+.practice__embed {
+  margin-top: 1.5rem;
+  border-radius: 1rem;
+  overflow: hidden; /* clip Streamlit inside rounded corners */
+  border: 1px solid var(--color-brand-border);
+}
+
+/* The embedded Streamlit app */
+.practice__frame {
+  width: 100%;
+  min-height: 90vh;   /* or 600px, tweak as you like */
+  border: none;
+  display: block;
+}
+
+
+
+
+.faq {
+  max-width: 900px;
+  margin: 48px auto;
+  padding: 0 16px;
+}
+
+.faq__title {
+  font-size: 1.75rem;
+  line-height: 1.2;
+  margin: 0 0 8px;
+}
+
+.faq__subtitle {
+  margin: 0 0 20px;
+  opacity: 0.8;
+}
+
+.faq__list {
+  display: grid;
+  gap: 12px;
+}
+
+.faq__item {
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.7);
+  overflow: hidden;
+}
+
+.faq__question {
+  list-style: none; /* remove default marker in some browsers */
+  cursor: pointer;
+  padding: 14px 16px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.faq__question::-webkit-details-marker {
+  display: none;
+}
+
+.faq__question::after {
+  content: "＋";
+  font-size: 1.1rem;
+  line-height: 1;
+  opacity: 0.8;
+}
+
+.faq__item[open] .faq__question::after {
+  content: "－";
+}
+
+.faq__answer {
+  padding: 0 16px 14px;
+}
+
+.faq__answer p {
+  margin: 0;
+  opacity: 0.9;
+}
+
+.faq__answer code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size: 0.95em;
+  padding: 0.1em 0.35em;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.06);
+}
