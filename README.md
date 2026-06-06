@@ -1,50 +1,65 @@
-# GetView — AI Interview Practice App (LLM Foundations Project)
+# GetView
 
-Streamlit single-page interview practice app for the **“Foundations of LLM Application Development”** sprint (Turing College).  
-Uses prompt engineering + OpenAI/Gemini APIs to generate a focused prep plan (questions + guidance).
+AI Interview Coach for focused interview practice. GetView helps users turn a role, job description, or interview goal into a structured prep session with tailored questions, strong-answer guidance, and next steps.
 
-## What it does
-- Input: practice goal, optional job description, difficulty, coach style, model/provider, temperature
-- Output: focus areas, 3–5 practice questions, what a strong answer includes, next steps
+## Summary
 
-## Tech
-- Python + Streamlit
-- OpenAI API (`openai`)
-- Gemini API (`google-genai`)
+This is a Streamlit-based portfolio project for interview preparation. It uses prompt engineering and multiple LLM providers to generate practical interview practice plans for technical and behavioral interviews.
 
-## Models
-- OpenAI: `gpt-4.1-mini` (default), `gpt-4o`
-- Gemini: `gemini-2.5-flash`
+## Features
 
-## Prompt engineering
-Includes **5 system prompt styles**:
-- Zero-shot coach
-- Few-shot example-led coach
-- Planning coach (CoT internal, final answer only)
-- Behavioral / STAR coach
-- Technical / system-design coach
+- Build a practice session from a career goal or job description
+- Choose interview difficulty and coach style
+- Switch between OpenAI and Gemini models
+- Tune temperature for more focused or more creative output
+- Generate:
+  - focus areas
+  - 3 to 5 practice questions
+  - what a strong answer should include
+  - next-step suggestions
+- Includes input validation and basic guardrails against unsafe or irrelevant prompts
 
-## Guardrails (security)
-- Validates inputs (empty + length limits)
-- Blocks obvious harmful/out-of-scope + cheating requests (keyword list)
-- Blocks common prompt-injection patterns (e.g., “ignore previous instructions”)
+## Stack
 
-## Project structure
-- `app.py` — Streamlit UI
-- `core.py` — prompts, message building, validation/guardrails
-- `llm_client.py` — OpenAI + Gemini wrapper
-- `config.py` — settings (models, env var names, limits)
-- `requirements.txt` — dependencies
-- `index.html` / `styles.css` — optional landing page styling
-- `media/` — images for the website
+- Python
+- Streamlit
+- OpenAI API
+- Google Gemini API
+- HTML/CSS for the landing page
 
-## Run locally
+## Setup
+
+1. Create and activate a virtual environment:
+
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
+```
+
+2. Install dependencies:
+
+```bash
 pip install -r requirements.txt
+```
 
-export OPENAI_API_KEY="YOUR_OPENAI_KEY"
-export GEMINI_API_KEY="YOUR_GEMINI_KEY"
+3. Add your API keys:
 
+```bash
+export OPENAI_API_KEY="your_openai_key"
+export GEMINI_API_KEY="your_gemini_key"
+```
+
+## Run
+
+```bash
 streamlit run app.py
+```
+
+## What I Learned
+
+- Prompt engineering with multiple system prompt styles
+- Designing a focused LLM workflow for a real user task
+- Building a Streamlit interface for an AI-powered product
+- Working with more than one model provider
+- Adding validation and basic safety guardrails for user inputs
+- Structuring an AI project for public presentation and portfolio use
